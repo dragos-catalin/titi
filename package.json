@@ -40,7 +40,11 @@
       "sharp": ">=0.35.5",
       "brace-expansion": ">=5.0.12",
       "source-map-js": ">=1.2.2",
-      "zod": ">=4.6.6"
+      "zod": ">=4.6.6",
+      "glob": ">=14.0.6 <15",
+      "minimatch": ">=11.0.8 <12",
+      "semver": ">=7.8.6 <8",
+      "vite": ">=8.3.7 <9"
     },
     "peerDependencyRules": {
       "allowedVersions": {
