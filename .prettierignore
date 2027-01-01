@@ -1,0 +1,6 @@
+# generated files - do not let a formatter rewrite a fold or a regenerated shim
+docs/TITI.csv
+docs/TITI.md
+scripts/codwen.mjs
+scripts/track.mjs
+scripts/check-ledger.mjs

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "repo": "titi",
+  "trackers": [
+    {
+      "id": "tracker",
+      "file": "docs/TRACKER.md",
+      "format": "md",
+      "columns": {
+        "id": "ID",
+        "title": ["Item", "Check"],
+        "category": "Surface",
+        "status": "Status",
+        "evidence": "Evidence"
+      },
+      "idPattern": "^[A-Z]{1,3}-[A-Z0-9]{1,3}$",
+      "status": {
+        "map": {
+          "done": "done",
+          "todo": "todo",
+          "wip": "in-progress",
+          "in progress": "in-progress",
+          "partial": "in-progress",
+          "configured, unverified": "in-progress",
+          "blocked": "blocked",
+          "deferred": "deferred",
+          "dropped": "dropped"
+        },
+        "patterns": [
+          { "match": "^done", "status": "done" },
+          { "match": "^blocked", "status": "blocked" },
+          { "match": "^deferred", "status": "deferred" }
+        ]
+      },
+      "index": { "kind": "plan", "order": 1 }
+    }
+  ]
+}

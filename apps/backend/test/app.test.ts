@@ -100,6 +100,14 @@ describe("http app", () => {
     expect(typeof body.version).toBe("string");
   });
 
+  it("GET /health/ready returns ok with an empty checks set (stateless relay)", async () => {
+    const res = await fetch(`http://${base}/health/ready`);
+    expect(res.status).toBe(200);
+    const body = await jsonBody(res);
+    expect(body).toMatchObject({ ok: true, service: "titi-relay", checks: {} });
+    expect(typeof body.version).toBe("string");
+  });
+
   it("unknown routes are 404", async () => {
     const res = await fetch(`http://${base}/nope`);
     expect(res.status).toBe(404);

@@ -1,0 +1,15 @@
+{
+  "slug": "titi",
+  "name": "Titi",
+  "kind": "product",
+  "visibility": "private",
+  "environments": [{ "key": "prod", "url": "https://titi-relay-x3clqgvrdq-ew.a.run.app" }],
+  "components": [
+    { "key": "relay-liveness", "label": "Relay liveness (/health)", "kind": "liveness", "target": "/health", "interval_seconds": 300, "expected": { "status": 200 } },
+    { "key": "relay-readiness", "label": "Relay readiness (/health/ready)", "kind": "readiness", "target": "/health/ready", "interval_seconds": 300, "expected": { "status": 200 } }
+  ],
+  "alerts": [
+    { "component": "relay-liveness", "severity": "critical", "channels": ["email", "push"] },
+    { "component": "relay-readiness", "severity": "critical", "channels": ["email", "push"] }
+  ]
+}

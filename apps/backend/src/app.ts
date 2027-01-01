@@ -13,6 +13,12 @@ export function createApp(cfg: Config, relay: Relay) {
     c.json({ ok: true, service: "titi-relay", version: process.env.GIT_SHA ?? process.env.npm_package_version ?? "dev", ...relay.stats() }),
   );
 
+  // The relay is stateless (no external dependency to check): readiness mirrors liveness with an
+  // explicit empty checks set, per the Codwen project-health contract.
+  app.get("/health/ready", (c) =>
+    c.json({ ok: true, service: "titi-relay", version: process.env.GIT_SHA ?? process.env.npm_package_version ?? "dev", checks: {} }),
+  );
+
   app.get(
     "/v1/ws",
     nodeWs.upgradeWebSocket(() => {
